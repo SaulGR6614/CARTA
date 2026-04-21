@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Sorpresa</title>
+    <style>
+        :root {
+            --color-sobre: #ff4d4d;
+            --color-papel: #ffffff;
+            --color-fondo: #1a1a1a;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--color-fondo);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 320px;
+            height: 220px;
+        }
+
+        /* SOBRE */
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: var(--color-sobre);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 3; /* Asegura que el cuerpo del sobre cubra la carta */
+            cursor: pointer;
+        }
+
+        /* TAPA DEL SOBRE */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5; /* La tapa está por encima de todo al inicio */
+            border-top: 140px solid #ff6666;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        /* LADOS DEL SOBRE */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 4; /* Los lados cubren la carta por los costados */
+            border-top: 110px solid transparent;
+            border-right: 160px solid #ff3333;
+            border-bottom: 110px solid #ff3333;
+            border-left: 160px solid #ff3333;
+            border-radius: 10px;
+        }
+
+        /* LA CARTA (OCULTA INICIALMENTE) */
+        .letter {
+            position: absolute;
+            top: 10px; /* Se queda guardada dentro */
+            width: 280px;
+            height: 180px;
+            background-color: var(--color-papel);
+            z-index: 2; /* Está detrás de las capas del sobre */
+            transition: all 0.8s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 5px;
+            opacity: 0; /* Totalmente invisible antes de abrir */
+        }
+
+        /* --- EFECTO DE APERTURA --- */
+        .wrapper:hover .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1; /* La tapa se va atrás al abrirse */
+        }
+
+        .wrapper:hover .letter {
+            opacity: 1; /* Se vuelve visible */
+            transform: translateY(-180px) scale(1.2); /* Sube al centro y se agranda */
+            z-index: 10; /* Salta al frente de todas las capas */
+            height: 350px;
+            width: 320px;
+        }
+
+        /* ELEMENTOS DENTRO DE LA CARTA */
+        .mini-corazon {
+            position: relative;
+            width: 25px;
+            height: 25px;
+            background-color: #ff4d4d;
+            transform: rotate(-45deg);
+            margin-bottom: 25px;
+            flex-shrink: 0;
+        }
+        .mini-corazon::before, .mini-corazon::after {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff4d4d;
+            border-radius: 50%;
+        }
+        .mini-corazon::before { top: -12px; left: 0; }
+        .mini-corazon::after { top: 0; left: 12px; }
+
+        .tus-palabras {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .btn-video {
+            background-color: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: auto;
+        }
+        
+        .btn-video:hover {
+            background-color: #000;
+        }
+
+        .instruccion {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="envelope"></div>
+        
+        <div class="letter">
+            <div class="mini-corazon"></div>
+            
+            <div class="tus-palabras">
+                Cada dia amanezco pensado en ti, en como te amaria, como te cuidaria y en lo mucho que haria feliz. <br> 
+                Algo que me paso despues del cine es que sonrio mas de lo que nunca habia pasado. <br> 
+                Pero sin duda siempre estas tan hermosa como la primera vez que te vi, y ese piercing te queda tan hermoso como debe de ser para una belleza. <br>
+                ¡Te dedico esta cancion!
+            </div>
+
+            <a href="https://youtu.be/RR9IZe8kqPU?si=WcHzs_XKQADLtxsW" target="_blank" class="btn-video">
+                VER SORPRESA 🎬
+            </a>
+        </div>
+
+        <div class="instruccion">Toca o pasa el mouse para abrir ✨</div>
+    </div>
+
+</body>
+</html>
